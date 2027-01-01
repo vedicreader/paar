@@ -38,11 +38,9 @@ paar-tui = "paar.tui:main"
 paar-serve = "paar.fasthtml:serve_main"
 paar-mcp = "paar.mcp:main"
 
-[project.entry-points.nbdev]
+
+[project.entry-points.fastship]
 paar = "paar._modidx:d"
-
-[tool.nbdev]
-
 [tool.hatch.build.targets.wheel]
 packages = ["paar"]
 
@@ -52,11 +50,20 @@ include = ["/paar", "/README.md", "/pyproject.toml"]
 [tool.hatch.version]
 path = "paar/__init__.py"
 
+[tool.fastship]
+ship-path = "nbs"
+math = "dollars"
+title = "paar"
+site-url = "https://vedicreader.github.io/paar"
+description = "live lazy variable inspector for python"
+open-graph = true
+twitter-card = true
+toc = true
 [dependency-groups]
 dev = [
     "fossick>=0.0.10",
     "koshas>=0.0.27",
-    "nbdev>=3.2.2",
+    "fastship>=0.1.56",
     "notebook>=7.6.0",
     "rishi>=0.0.2",
 ]
